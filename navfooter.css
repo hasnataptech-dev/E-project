@@ -21,13 +21,17 @@
     position: static;
     display: flex;
 } 
-.navbar a{
+.navbar a {
     text-decoration: none;
     color: #0c3a22;
     font-weight: bold;
     font-size: 15px;
     list-style: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s ease;
 }
+
 .nav-logo{
     display: flex;
     align-items: center;
@@ -37,7 +41,7 @@
  margin-left: 10px;   
  width: 80px; 
  border-radius: 60px;
-margin-right: 50px; 
+margin-right: 0px; 
 object-fit: contain;
 } 
 .nav-text h5{
@@ -73,10 +77,13 @@ font-weight: bold;
 column-gap: 20px; 
 text-align: center; 
 } 
-
-
-
-
+.navbar a:hover {
+    background-color: #0c3a22;
+    color: #fbea6a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
 
 footer {
     background: linear-gradient(#072415,#0c3a22,#08532c);

@@ -13,31 +13,15 @@ navbar.innerHTML=`<div class="nav-logo">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarScroll">
-    <li>
-    <a class="navbar-link" href="index.html">Home</a>
-    </li> 
-    <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        About
-      </a>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="biography.html">Biography</a></li>
-        <li><a class="dropdown-item" href="awards.html">Awards</a></li>
-        <li><a class="dropdown-item" href="research.html">Research</a></li>
-        <li><a class="dropdown-item" href="education.html">Education & Career</a></li>
-        <li><a class="dropdown-item" href="books.html">Books & Works</a></li>
-      </ul>
-    </li>
-    <li class="nav-item">
-      <a class="navbar-link" href="gallery.html">Gallery</a>
-      </li>
-      <li class="nav-item">
-        <a class="navbar-link" href="contact.html">Contact</a>
-      </li>
-      <li class="nav-item">
-      <a class="navbar-link" href="sitemap.html">References & Sitemap</a>
-      </li>
-      
+    <li class="nav-item"><a class="navbar-link" href="index.html">Home</a></li> 
+    <li class="nav-item"><a class="navbar-link" href="biography.html">Biography</a></li> 
+    <li class="nav-item"><a class="navbar-link" href="awards.html">Awards</a></li>
+    <li class="nav-item"><a class="navbar-link" href="research.html">Research</a></li>
+    <li class="nav-item"><a class="navbar-link" href="books.html">Books & Works</a></li>
+    <li class="nav-item"><a class="navbar-link" href="education.html">Education & Career</a></li>
+    <li class="nav-item"><a class="navbar-link" href="gallery.html">Gallery</a></li>
+    <li class="nav-item"><a class="navbar-link" href="contact.html">Contact</a></li>
+    <li class="nav-item"><a class="navbar-link" href="sitemap.html">References & Sitemap</a></li> 
     </div>
   </div>
 </nav>`
@@ -76,7 +60,7 @@ footer.innerHTML=`<section class="d-flex justify-content-center justify-content-
       <div class="row mt-3">
         <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
           <h6 class="text-uppercase fw-bold mb-4">
-            <i class="fas fa-gem me-3"></i>Noble Chronicles
+            <i class="fas me-3"></i>Noble Chronicles
           </h6>
           <p>
             Noble Science Stories . Educational website
