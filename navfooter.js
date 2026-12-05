@@ -15,22 +15,52 @@ navbar.innerHTML=`<div class="nav-logo">
     <div class="collapse navbar-collapse" id="navbarScroll">
     <li class="nav-item"><a class="navbar-link" href="index.html">Home</a></li> 
     <li class="nav-item"><a class="navbar-link" href="biography.html">Biography</a></li> 
-    <li class="nav-item"><a class="navbar-link" href="awards.html">Awards</a></li>
-    <li class="nav-item"><a class="navbar-link" href="research.html">Research</a></li>
+    <li class="nav-item"><a class="navbar-link" href="awards-research.html">Awards & Research</a></li>
     <li class="nav-item"><a class="navbar-link" href="books.html">Books & Works</a></li>
     <li class="nav-item"><a class="navbar-link" href="education.html">Education & Career</a></li>
     <li class="nav-item"><a class="navbar-link" href="gallery.html">Gallery</a></li>
     <li class="nav-item"><a class="navbar-link" href="contact.html">Contact</a></li>
     <li class="nav-item"><a class="navbar-link" href="sitemap.html">References & Sitemap</a></li> 
+    <li class="nav-item visitor-box"> 
+            <i class="bi bi-people-fill"></i>
+        <span id="visitorCount">Visitor Count:0</span>
+            </li>
     </div>
   </div>
 </nav>`
+let count=
+localStorage.getItem("visitorCount");
+if (count==null){
+  count=1;
+}
+else{
+  count=Number(count)+1;
+}
+localStorage.setItem("visitorCount",count);
+console.log(document.getElementById("visitorCount"));
+
+document.getElementById("visitorCount").innerHTML="Visitors:"+count;
+
+
+
+
+
+
+
+
 
 
 
 var footerr=
 document.getElementById("footer");
-footer.innerHTML=`<section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+footer.innerHTML=`
+<div id="ticker">
+        <marquee id="tickerText" scrollamount="6">
+            Loading Date, Time & Location...
+        </marquee>
+    </div>
+
+<section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
     <div class="me-5 d-none d-lg-block">
       <span>Get connected with us on social networks:</span>
     </div>
@@ -68,19 +98,19 @@ footer.innerHTML=`<section class="d-flex justify-content-center justify-content-
         </div>
         <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
           <h6 class="text-uppercase fw-bold mb-4">
-            Products
+            Explore
           </h6>
           <p>
-            <a href="#!" class="text-reset">Nobel Prize Winners</a>
+            <a href="biography.html" class="text-reset">Nobel Prize Winners</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Scientists & Inventors</a>
+            <a href="education.html" class="text-reset">Education & Career</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Books & Works</a>
+            <a href="books.html" class="text-reset">Books & Works</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Awards</a>
+            <a href="awards-research" class="text-reset">Awards & Research</a>
           </p>
         </div>
         <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
@@ -88,13 +118,13 @@ footer.innerHTML=`<section class="d-flex justify-content-center justify-content-
             Useful links
           </h6>
           <p>
-            <a href="#!" class="text-reset">Gallery</a>
+            <a href="gallery.html" class="text-reset">Gallery</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">References & Sitemap</a>
+            <a href="sitemap.html" class="text-reset">References & Sitemap</a>
           </p>
           <p>
-            <a href="#!" class="text-reset">Contact</a>
+            <a href="contact.html" class="text-reset">Contact</a>
           </p>
         </div>
         <!-- Grid column -->
@@ -118,3 +148,39 @@ footer.innerHTML=`<section class="d-flex justify-content-center justify-content-
     © 2026 Copyright:
     <a class="text-reset fw-bold" href="https://NobelChronicles.com/">NobelChronicles.com</a>
   </div>`
+
+
+  function updateTicker() {
+  let now = new Date();
+  let dateStr = now.toLocaleDateString(undefined, {
+    weekday: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+  const timeStr = now.toLocaleTimeString(undefined, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
+  const location = window.userLocation || 'Location unavailable';
+  document.getElementById('tickerText').textContent =
+    `LIVE UPDATE . Date:${dateStr} | Time:${timeStr} | Location:${location}`;
+}
+
+async function fetchLocation() {
+  try {
+    const response = await fetch('https://ipapi.co/json/');
+    const data = await response.json();
+    if (data.city && data.country_name) {
+      window.userLocation = `${data.city}, ${data.country_name}`;
+    }
+  } catch (error) {
+    window.userLocation = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
+  updateTicker();
+}
+
+fetchLocation();
+setInterval(updateTicker, 1000);
