@@ -6,7 +6,7 @@
 body{
     margin: 0;
     padding: 0;
-    background: linear-gradient(#b5c99a,#dde5b6,#e8e1d2);
+    background: linear-gradient(#183D2B) ;
 }
 .contact{
     display: flex;
@@ -24,8 +24,12 @@ body{
     font-weight: bolder;
 }
 .contact h1{
-    color: darkslategray;
+    color: #1b2f22;
     font: 5em Times New Roman;
+}
+.contact h1 span{
+    color: #a88b46;
+    font-style: italic;
 }
 .contact-section{
    display: flex;
@@ -62,9 +66,13 @@ body{
     padding: 12px;
     margin-top: 20px;
     border-radius: 5px;
-    background-color: #a8bfa3;
     cursor: pointer;
     border: none;
+    background-color: #1b2f22;
+    color: #a88b46;
+}
+.contact-form button:hover{
+    background-color: #a8bfa3;
     color: white;
 }
 .contact-section h6{
