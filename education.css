@@ -437,96 +437,330 @@ body{
     font-family: Georgia, 'Times New Roman', Times, serif;
     color: #193d32;
 }
-.legacy.label {
+.legacy .label {
     color: #a1844f;
     font-size: 11px;
 }
-.legacy.h {
+.legacy .h {
     font-size:45px;
     font-weight: bold;
     margin: 20px 0;
 }
-.legacy.p {
+.legacy .p {
     max-width: 600px;
     margin: 0 auto 50px;
     color: #456657;
 }
-.legacy.cards {
+.legacy .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
-.legacy.card {
+.legacy .card {
     background: #f8f1e3;
     padding: 35px 22px;
     border: 1px solid #B89555;
     transition: 0.3s;
 }
-.legacy.card:hover {
+.legacy .card:hover {
     transform: translateY(-10px);
     box-shadow: 0 12px 25px #193D3225;
 }
-.legacy.card h2 {
+.legacy .card h2 {
     color: #b89555;
     font-size: 35px;
 }
-.legacy.card h3 {
+.legacy .card h3 {
     color: #193d32;
     font-size: 20px;
 }
-.legacy.card p {
+.legacy .card p {
     color: #456657;
     font-size: 14px;
 }
-.legacy.quote {
+.legacy .quote {
     margin: 65px auto 10px;
     font-size: 20px;
     font-style: italic;
     color: #315a45;
 }
-.legacy.author {
+.legacy .author {
     color: #a1844f;
     font-size: 13px;
 }
 
-@media (max-width: 900px) {
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
 
-    .legacy.cards {
+@media screen and (max-width: 1024px) {
+
+    .b1-text h1 {
+        font-size: 65px;
+        width: 100%;
+    }
+
+    .b1-text h6 {
+        width: 100%;
+    }
+
+    .edu-box {
+        flex-wrap: wrap;
+    }
+
+    .edu-card {
+        width: 47%;
+    }
+
+    .career-box {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .legacy.h {
-        font-size: 40px;
+    .library-books {
+        grid-template-columns: repeat(2, 1fr);
     }
 
+    .legacy-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .career-description {
+        padding: 25px;
+    }
+
+    .career-description .b3-h {
+        font-size: 25px;
+    }
+
+    .career-card {
+        border-radius: 30px;
+    }
 }
-@media (max-width: 500px) {
 
-    #legacy {
-        padding: 50px 20px;
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* BANNER 1 */
+
+    .banner1 {
+        height: auto;
+        min-height: 400px;
+        padding: 40px 15px;
     }
 
-    .legacy.cards {
-        grid-template-columns: 1fr;
-        gap: 15px;
+    .b1-text {
+        padding: 15px;
+        gap: 20px;
     }
 
-    .legacy.h {
-        font-size: 32px;
+    .b1-text h6 {
+        font-size: 11px;
+        width: 100%;
+        margin: 10px 0;
     }
 
-    .legacy.p {
+    .b1-text h1 {
+        font-size: 48px;
+        width: 100%;
+    }
+
+    .b1-p {
+        font-size: 15px;
+    }
+
+    /* EDUCATION SECTION */
+
+    .banner2 {
+        padding: 55px 7%;
+    }
+
+    .banner2 h1 {
+        font-size: 38px;
+    }
+
+    .b2-p {
         font-size: 14px;
-        line-height: 1.8;
     }
 
-    .legacy.card {
-        padding: 25px 20px;
+    .edu-box {
+        flex-direction: column;
+        gap: 20px;
     }
 
-    .legacy.quote {
-        font-size: 17px;
+    .edu-card {
+        width: 100%;
+    }
+
+    .edu-card h3 {
+        font-size: 21px;
+    }
+
+    .edu-card p {
+        font-size: 15px;
+    }
+
+    .next {
+        width: 100%;
         margin-top: 40px;
     }
 
+    /* CAREER SECTION */
+
+    .banner3 {
+        padding: 55px 7%;
+    }
+
+    .banner3 .b3-h {
+        font-size: 40px;
+    }
+
+    .banner3 .b3-p {
+        font-size: 13px;
+    }
+
+    .career-feature {
+        flex-direction: column;
+    }
+
+    .career-image {
+        width: 100%;
+    }
+
+    .career-image img {
+        height: 250px;
+    }
+
+    .career-description {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .career-description .b3-h {
+        font-size: 26px;
+    }
+
+    .career-box {
+        grid-template-columns: 1fr;
+    }
+
+    .career-card {
+        border-radius: 25px;
+        padding: 35px;
+    }
+
+    .career-highlight {
+        padding: 30px 20px;
+        margin-top: 40px;
+        border-radius: 25px;
+    }
+
+    .career-highlight .b3-h {
+        font-size: 32px;
+    }
+
+    /* LIBRARY SECTION */
+
+    #library {
+        padding: 55px 7%;
+    }
+
+    .library-h {
+        font-size: 40px;
+    }
+
+    .library-books {
+        grid-template-columns: 1fr;
+    }
+
+    .library-book {
+        padding: 30px 20px;
+    }
+
+    .library-popup {
+        width: 90%;
+        padding: 45px 20px;
+    }
+
+    /* LEGACY SECTION */
+
+    #legacy {
+        padding: 55px 7%;
+    }
+
+    .legacy-h {
+        font-size: 35px;
+    }
+
+    .legacy-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .legacy-card {
+        padding: 30px 20px;
+    }
+
+    .legacy-quote {
+        font-size: 17px;
+        margin-top: 45px;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE PHONES
+===================================== */
+
+@media screen and (max-width: 480px) {
+
+    .b1-text h1 {
+        font-size: 38px;
+    }
+
+    .banner2 h1 {
+        font-size: 32px;
+    }
+
+    .banner3 .b3-h {
+        font-size: 33px;
+    }
+
+    .career-description .b3-h {
+        font-size: 23px;
+    }
+
+    .career-highlight .b3-h {
+        font-size: 28px;
+    }
+
+    .library-h {
+        font-size: 33px;
+    }
+
+    .legacy-h {
+        font-size: 30px;
+    }
+
+    .edu-card {
+        padding: 25px 20px;
+    }
+
+    .edu-note {
+        padding: 22px;
+    }
+
+    .career-highlight {
+        padding: 25px 15px;
+    }
+
+    .library-popup h2 {
+        font-size: 25px;
+    }
+
+    .library-secret h2 {
+        font-size: 20px;
+    }
 }
