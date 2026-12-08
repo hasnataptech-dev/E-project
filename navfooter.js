@@ -1,14 +1,19 @@
-var navbar=
-document.getElementById("navbar");
-navbar.innerHTML=`<div class="nav-logo">
+document.addEventListener("DOMContentLoaded", function () {
+
+    // NAVBAR
+    var navbar = document.getElementById("navbar");
+
+    if (navbar) {
+        navbar.innerHTML = `
+           <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+  <div class="nav-logo">
             <img src="./images/website logo.png" class="logo">
             <div class="nav-text">
             <h5 class="tag">Noble Chronicles</h5>
             <p>Noble Science Stories</p>
             </div>
         </div>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -27,20 +32,43 @@ navbar.innerHTML=`<div class="nav-logo">
             </li>
     </div>
   </div>
-</nav>`
-let count=
-localStorage.getItem("visitorCount");
-if (count==null){
-  count=1;
-}
-else{
-  count=Number(count)+1;
-}
-localStorage.setItem("visitorCount",count);
-console.log(document.getElementById("visitorCount"));
+</nav>`;
+    }
 
-document.getElementById("visitorCount").innerHTML="Visitors:"+count;
+    // VISITOR COUNTER
+    (function () {
 
+        var STORAGE_KEY = 'marie_curie_bio_visits';
+        var SESSION_KEY = 'marie_curie_bio_session_active';
+
+        function updateVisitorCounter() {
+
+            var countEl = document.getElementById('visitorCount');
+
+            if (!countEl) return;
+
+            try {
+                var count = parseInt(
+                    localStorage.getItem(STORAGE_KEY), 10
+                ) || 0;
+
+                if (sessionStorage.getItem(SESSION_KEY) !== 'true') {
+                    count++;
+
+                    localStorage.setItem(STORAGE_KEY, count);
+                    sessionStorage.setItem(SESSION_KEY, 'true');
+                }
+
+                countEl.textContent =
+                    'Visitor Count: ' + count.toLocaleString();
+
+            } catch (error) {
+                countEl.textContent = 'Visitor Count: 1';
+            }
+        }
+        updateVisitorCounter();
+    })();
+});
 
 
 

@@ -70,7 +70,7 @@ color: rgb(5, 73, 5);
 } 
 nav ul a{
 list-style: none;
-gap: 30px;
+gap: 20px;
 display: flex;
 color: rgb(5, 73, 5); 
 text-align: left;
@@ -104,10 +104,6 @@ footer section:first-child a {
     text-decoration: none;
     font-size: 18px;
     transition: 0.3s;
-}
-
-footer section:first-child a:hover {
-    color: dodgerblue;
 }
 
 /* FOOTER CONTENT */

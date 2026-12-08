@@ -365,6 +365,8 @@ line-height: 1.6;
     
 }
 .cards4 img{
+    height: 300px;
+    width: 100%;
     border-radius: 12px;
 }
 .cards4-cont{
